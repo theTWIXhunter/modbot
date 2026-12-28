@@ -92,8 +92,8 @@ module.exports = (client) => {
   const RESTART_FOOTER = '[PROD] Minecraft Bimsem · Daily Restart';
   const RESTART_START_MESSAGE = 'Daily Restart started';
   const RESTART_COMPLETED_MESSAGE = 'Restart completed';
-  const RESTART_START_CONTENT = 'Daily Restart started -# \[PROD\] Minecraft Bimsem · Daily Restart';
-  const RESTART_COMPLETED_CONTENT = 'Restart completed -# \[PROD\] Minecraft Bimsem · Daily Restart';
+  const RESTART_START_CONTENT = 'Daily Restart started -# \[PROD\] Minecraft Bimsem · Server Restart with announcement';
+  const RESTART_COMPLETED_CONTENT = 'Restart completed -# \[PROD\] Minecraft Bimsem · Server Restart with announcement';
   const RESTART_MAX_INTERVAL_MS = 10 * 60 * 1000;
 
   function getComponentText(components = []) {
