@@ -164,14 +164,21 @@ module.exports = (client) => {
           const restartDuration = message.createdTimestamp - restartInterval.startTimestamp;
 
           if (restartDuration >= 0 && restartDuration <= RESTART_MAX_INTERVAL_MS) {
+            const messagesToDelete = restartInterval.messages.filter(Boolean);
+            let deletedCount = 0;
+
             for (const restartMessage of restartInterval.messages) {
-              if (restartMessage && !restartMessage.deleted) {
-                await restartMessage.delete().catch((error) => {
-                  console.error('BASICS.JS: Failed to delete restart interval message:', error);
-                });
+              if (!restartMessage) continue;
+
+              try {
+                await restartMessage.delete();
+                deletedCount++;
+                console.log('BASICS.JS: Deleted restart interval message:', restartMessage.id);
+              } catch (error) {
+                console.error(`BASICS.JS: Failed to delete restart interval message ${restartMessage.id}:`, error);
               }
             }
-            console.log('BASICS.JS: Restart interval messages deleted');
+            console.log(`BASICS.JS: Deleted ${deletedCount}/${messagesToDelete.length} restart interval messages`);
           } else {
             console.log('BASICS.JS: Restart interval exceeded 10 minutes, skipping deletion');
           }
