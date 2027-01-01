@@ -71,7 +71,6 @@ module.exports = (client) => {
     
     client.user.setActivity(status.text, { type: activityType });
     currentStatusIndex = (currentStatusIndex + 1) % statusOptions.length;
-    console.log(`bot status is being updated to ${status.text}`)
   }
 
   // Set initial status and start rotation when bot is ready
@@ -96,24 +95,12 @@ module.exports = (client) => {
   const RESTART_COMPLETED_CONTENT = 'Restart completed -# \[PROD\] Minecraft Bimsem · Server Restart with announcement';
   const RESTART_MAX_INTERVAL_MS = 10 * 60 * 1000;
 
-  function getComponentText(components = []) {
-    if (!Array.isArray(components)) return [];
+  function getComponentText(value, seen = new WeakSet()) {
+    if (typeof value === 'string') return [value];
+    if (!value || typeof value !== 'object' || seen.has(value)) return [];
 
-    return components.flatMap((component) => {
-      const data = component.data || {};
-      return [
-        component.content,
-        data.content,
-        component.description,
-        data.description,
-        component.label,
-        data.label,
-        ...getComponentText(component.components),
-        ...getComponentText(data.components),
-        ...getComponentText(component.items),
-        ...getComponentText(data.items)
-      ].filter(Boolean);
-    }).filter((text, index, texts) => texts.indexOf(text) === index);
+    seen.add(value);
+    return Object.values(value).flatMap((nestedValue) => getComponentText(nestedValue, seen));
   }
 
   function isRestartMessage(message, mainText) {
@@ -144,12 +131,14 @@ module.exports = (client) => {
     // Handle daily restart message cleanup (separate from botFilter)
     if (message.channel.id === INTERACTIVE_CHAT_ID && message.author.id === RESTART_BOT_ID) {
       try {
-        console.log('BASICS.JS: Checking daily restart message:', {
+        console.log('BASICS.JS: Checking daily restart message:', JSON.stringify({
           content: message.content,
           embeds: message.embeds,
-          components: message.components,
+          components: message.components.map((component) => (
+            typeof component.toJSON === 'function' ? component.toJSON() : component
+          )),
           raw: typeof message.toJSON === 'function' ? message.toJSON() : message
-        });
+        }, null, 2));
 
         const isStartMessage = isRestartMessage(message, RESTART_START_MESSAGE);
         console.log('BASICS.JS: Restart start match:', isStartMessage);
