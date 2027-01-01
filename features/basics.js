@@ -88,7 +88,7 @@ module.exports = (client) => {
   // Daily restart message tracking
   const INTERACTIVE_CHAT_ID = '1323219960134238249';
   const RESTART_BOT_ID = '1552450528611532820';
-  const RESTART_FOOTER = '[PROD] Minecraft Bimsem · Daily Restart';
+  const RESTART_FOOTER = '[PROD] Minecraft Bimsem · Server Restart with announcement';
   const RESTART_START_MESSAGE = 'Daily Restart started';
   const RESTART_COMPLETED_MESSAGE = 'Restart completed';
   const RESTART_START_CONTENT = 'Daily Restart started -# \[PROD\] Minecraft Bimsem · Server Restart with announcement';
